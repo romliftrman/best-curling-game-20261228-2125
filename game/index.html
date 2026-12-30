@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button &amp; Broom — a curling match</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #081a2e; color: #e8f2fb; font-family: system-ui, -apple-system, sans-serif;
+         display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+  #rink { width: 1280px; max-width: 100vw; height: auto; display: block; cursor: crosshair; }
+  #panel { width: 1280px; max-width: 100vw; background: #0a2138; border-top: 3px solid #ffd23e;
+           padding: 12px 20px 14px; display: grid; grid-template-columns: 1.25fr 1.5fr 1fr; gap: 18px; }
+  #turnLine { font-weight: 900; font-size: 17px; color: #ffd23e; letter-spacing: 0.4px; }
+  #howto { font-size: 13px; color: #bcd6ee; line-height: 1.5; margin-top: 5px; }
+  #stats { font-size: 12.5px; color: #7fa6c9; margin-top: 6px; font-weight: 700; }
+  .calls { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { background: #123a5e; color: #e8f2fb; border: 2px solid #2a5a8c; border-radius: 9px;
+           padding: 9px 13px; font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; }
+  button:hover { border-color: #ffd23e; }
+  button.on { background: #d8432f; border-color: #ffb59d; color: #fff; }
+  #deliver { background: #d8432f; border-color: #ffb59d; color: #fff; font-size: 16px;
+             padding: 12px 22px; width: 100%; margin-top: 9px; }
+  #deliver:disabled { background: #37506b; border-color: #37506b; color: #8fb0cf; cursor: wait; }
+  .sliderRow { display: flex; align-items: center; gap: 10px; margin-top: 11px; }
+  .sliderRow label { font-size: 12px; font-weight: 800; color: #7fa6c9; white-space: nowrap; }
+  input[type=range] { flex: 1; accent-color: #ffaa1e; height: 26px; }
+  #weightName, #curlName { font-size: 13px; font-weight: 800; color: #ffd23e; white-space: nowrap; }
+  #log { font-size: 13px; line-height: 1.55; color: #cfe3f5; }
+  #log div:first-child { color: #fff; font-weight: 700; }
+  #log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .keys { font-size: 12px; color: #7fa6c9; margin-top: 8px; line-height: 1.6; }
+  kbd { background: #123a5e; border: 1px solid #2a5a8c; border-bottom-width: 3px; border-radius: 5px;
+        padding: 1px 6px; font-family: inherit; font-weight: 800; color: #e8f2fb; }
+</style>
+</head>
+<body>
+<canvas id="rink" width="1280" height="580"></canvas>
+<div id="panel">
+  <div>
+    <div id="turnLine">YOUR STONE</div>
+    <div id="howto">Move the mouse to set the broom, pick a weight, deliver — then
+      <b>hold mouse or SPACE to sweep</b>: sweeping carries the stone farther and holds its line.
+      Closest stone to the button counts; only one team scores an end.</div>
+    <div id="stats"></div>
+  </div>
+  <div>
+    <div class="calls">
+      <button data-call="draw">DRAW</button>
+      <button data-call="guard">GUARD</button>
+      <button data-call="takeout">TAKEOUT</button>
+      <button data-call="freeze">FREEZE</button>
+      <button id="curl">CURL ⟳</button>
+      <button id="mute">SOUND ON</button>
+    </div>
+    <div class="sliderRow">
+      <label>WEIGHT</label>
+      <input id="weight" type="range" min="2.3" max="4.8" step="0.01" value="3.00">
+      <span id="weightName">DRAW WEIGHT</span>
+    </div>
+    <div class="sliderRow">
+      <label>HANDLE</label>
+      <span id="curlName">IN-TURN</span>
+      <span class="keys"><kbd>Q</kbd> flip curl · <kbd>↑</kbd><kbd>↓</kbd> weight · <kbd>SPACE</kbd> deliver / sweep · <kbd>M</kbd> mute</span>
+    </div>
+    <button id="deliver">DELIVER STONE</button>
+  </div>
+  <div>
+    <div id="log"></div>
+    <div class="keys">Free guard zone for the first five stones · hogged stones are removed ·
+      blank ends keep the hammer · tied after 8 ends goes to an extra end.</div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
